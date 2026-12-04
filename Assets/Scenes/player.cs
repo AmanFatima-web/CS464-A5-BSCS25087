@@ -22,7 +22,6 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        // STOP INPUT WHEN PAUSED
         if (PauseMenu.IsPaused)
         {
             input = Vector3.zero;
@@ -54,22 +53,19 @@ public class PlayerController : MonoBehaviour
             StopCoroutine(boost);
 
         Vector3 velocity = rb.linearVelocity;
+
         Vector3 horizontal = new Vector3(
             velocity.x, 0f, velocity.z
         );
 
         float ratio = multiplier / speedMultiplier;
-
         horizontal *= ratio;
 
         rb.linearVelocity = new Vector3(
-            horizontal.x,
-            velocity.y,
-            horizontal.z
+            horizontal.x, velocity.y, horizontal.z
         );
 
         speedMultiplier = multiplier;
-
         boost = StartCoroutine(ResetBoost(seconds));
     }
 
@@ -86,9 +82,7 @@ public class PlayerController : MonoBehaviour
         horizontal /= speedMultiplier;
 
         rb.linearVelocity = new Vector3(
-            horizontal.x,
-            velocity.y,
-            horizontal.z
+            horizontal.x, velocity.y, horizontal.z
         );
 
         speedMultiplier = 1f;
