@@ -94,6 +94,12 @@ Pickup objects use a `PickupSpin` script.
 - Bob speed: 1.5 bobs per second
 - Different phase values are used across the pickup row.
 
+
+**Project Name:** Collect, Dodge, Survive  
+**Assignment:** CS464 – Assignment 04  
+**Student:** Aman Fatima  
+**Roll Number:** BSCS25087
+=======
 The phase values create variation in the bobbing movement of different pickups.
 
 ### Object Pooling
@@ -231,3 +237,4 @@ The project implements lighting improvements, door animations, pickup animations
 A FrameStats HUD was added to monitor average frame time, worst frame time, batches, and GC allocations during gameplay.
 
 The updated Development Build was tested in Level 1 and Level 4, and the observed performance values were recorded for the assignment.
+main
