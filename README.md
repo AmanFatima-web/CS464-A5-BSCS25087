@@ -1,224 +1,233 @@
-
-# CS464 Assignment 04 · Aman Fatima · BSCS25087
-
-**Project:** Collect, Dodge, Survive  
-**Course:** CS464 – Game Development  
-**Assignment:** 04  
-**Engine:** Unity 6.3
-
-## Video Demonstration (90–180 Seconds)
-
-**Video Link:** [https://drive.google.com/file/d/14ZCU170quZUJo1IPfxxhTf7cyQ5she9t/view?usp=drive_link]
-
-The video demonstrates the main gameplay features, including the main menu, level selection, coin collection, health system, sound effects, pause menu, restart, win and game-over screens, and level transitions.
-
-## Screenshots
-
-- **S1:** HUD at 16:9
--  <img width="1482" height="873" alt="Screenshot 2026-11-24 233205" src="https://github.com/user-attachments/assets/57fcec7c-b2d7-4ae3-9cba-f95d9d1eaeae" />
-- **S2:** HUD at 4:3
-
-<img width="1917" height="915" alt="image" src="https://github.com/user-attachments/assets/36e44284-a36c-49ca-bd4f-4501832ef5f8" />
-
-- **S3:** HUD in Grayscale
-- used google docs for the grayscale and then take screenshot
-- <img width="950" height="560" alt="Screenshot 2026-11-24 235320" src="https://github.com/user-attachments/assets/b4667cb7-b4f2-4c1d-a7fe-f3f6292266f7" />
-
-## Settings
-
-## Settings
-
-| Part | Setting | Value | Why |
-|---|---|---|---|
-| A | Harmony · Base Hue | Dark Red · `#5D0D01` | Consistent visual theme |
-| A | Dark · Mid · Light | `#090808` · `#A96B1B` · `#A96B1B`  | Visual hierarchy |
-| A | Accents | `#5D0D01` · `#A96B1B` | Highlights UI elements |
-| A | HUD Text Contrast | `4.57:1` | Readability |
-| A | Button Label Contrast | `6.17:1` | Button readability |
-| B | Music · SFX Groups | Music · SFX | Separates audio |
-| B | Slider at 1 · 0.5 · 0.0001 | Range `0–1`; `0.5` tested | Volume control |
-| C | Sound 1, in Level 01 | 3D · Logarithmic · Min `1` · Max `500` | Spatial audio |
-| C | Sound 2, in Level 02 | Same as Sound 1 | Spatial audio |
-| C | AudioListener | Main Camera | Receives 3D audio |
-| D | unlocked | int · default 1 | Saves unlocked levels |
-| D | best1 ... best5 | float · HasKey first | Saves best times |
-| D | MusicVolume | float · default 1 | Saves music preference |
-
-## Answers
-
-### 1. What `Time.timeScale = 0` stops in my game, and what it doesn't
-
-When `Time.timeScale` is set to zero, gameplay time stops. Physics, movement, and scripts that depend on scaled time stop progressing. However, UI interactions and operations using unscaled time can continue. Setting the value back to one resumes normal gameplay.
-
-### 2. What survives a LoadScene in my game, and how
-
-Normally, scene objects are destroyed when another scene loads. Objects using `DontDestroyOnLoad()` survive scene transitions. This approach is useful for persistent systems such as audio managers and level-loading managers.
-
-### 3. Why every PlayerPrefs read in my game has a default
-
-Every PlayerPrefs read should have a default value because a new player may not have any saved data. Defaults ensure that the game starts with valid settings and progress instead of returning unexpected values.
-
-### 4. An exception a forgotten unsubscribe would throw, and why mine can't
-
-A forgotten event unsubscribe can cause a disabled or destroyed object to receive an event callback. This may result in a `MissingReferenceException` or `NullReferenceException`. Subscribing in `OnEnable()` and unsubscribing in `OnDisable()` prevents stale subscriptions.
-
-
-## Credits & Licences
-
-- **Sound Effects:** Pixabay – https://pixabay.com/sound-effects/
-- **Background Music:** Pixabay – https://pixabay.com/music/
-- **Fonts:** TextMeshPro / Unity default fonts.
-- **Particle Effects:** Created using Unity's built-in Particle System.
-- **Game Engine:** Unity Technologies.
-
-
-## Development Tools
-
-- Unity 6.3
-- C#
-- Visual Studio
-- Git
-- GitHub
-
-## Project Information
-
-**Project Name:** Collect, Dodge, Survive  
-**Assignment:** CS464 – Assignment 04  
-**Student:** Aman Fatima  
-**Roll Number:** BSCS25087
-=======
-# CS464 Assignment 03 – Collect, Dodge, Survive
+# CS464 – Assignment 5
+## Lighting, Animation, Object Pooling and Performance Optimization
 
 **Student Name:** Aman Fatima  
-**Roll Number:** BSCS23001  
-**Course:** CS464 – Game Development
+**Roll Number:** BSCS25087  
+**Course:** CS464  
+**Engine:** Unity 6
 
+---
 
-Sir, I submitted my assignment late. I kindly request you to please consider compensating me for the late submission, as I had a remed exam immediately after the midterms, and I was also out of station.&#x20;
+## 1. Project Overview
 
+This project focuses on improving the visual quality, animations, and performance of a Unity game.
 
-## Game Overview
+The implemented features include:
 
-Collect, Dodge, Survive is a 3D Unity game developed using GameObjects and C# scripts. The player collects coins, avoids hazards, deals with enemies, and uses power-ups to complete each level.
+- Lighting setup for Main Menu and Levels 1–5.
+- Door opening and closing animations.
+- Door sound effects using Animation Events.
+- Pickup spinning and bobbing animations.
+- Object pooling for pickup objects.
+- Frame performance monitoring using a Frame Stats HUD.
 
-The game contains five progressively challenging levels. Each new level introduces additional gameplay mechanics while retaining challenges from previous levels.
+## 2. Lighting Setup
 
-## Gameplay Video
-THE Video was long due to capture of all five levels
-[https://drive.google.com/file/d/1O2ZO8PSjwxIMuNMbogAmJdXOE5eQ8GCU/view?usp=sharing]
+Lighting was configured separately for the Main Menu and Levels 1–5. Each scene uses different Sun color, intensity, ambient color, fog color, and fog density to create its own atmosphere.
 
+### Lighting Values
 
+| Scene | Mood | Sun Color | Intensity | Ambient Color | Fog Color | Fog Density |
+|---|---|---|---:|---|---|---:|
+| Main Menu | Menu | #FFFFFF | 0.64 | #4A5568 | #808080 | 0 |
+| Level 1 | Morning | #FFF1D6 | 1.1 | #A6B8C8 | #DCE8EF | 0.003 |
+| Level 2 | Late Afternoon | #F4A460 | 0.85 | #806B70 | #C58B75 | 0.008 |
+| Level 3 | Night by Fire | #8A9BB5 | 0.45 | #303044 | #454052 | 0.015 |
+| Level 4 | Ice Craven | #B8DDF5 | 0.7 | #789DB8 | #B5D8E8 | 0.02 |
+| Level 5 | Storm | #C8CFDC | 0.5 | #8A96A6 | #596779 | 0.008 |
 
-## Controls
+### Lighting Modes
 
-| Key | Action |
-|---|---|
-| W | Move Forward |
-| S | Move Backward |
-| A | Move Left |
-| D | Move Right |
-
-The player can also use the arrow keys for movement.
-
-## How to Win
-
-- Collect 8 coins to complete the level.
-- Avoid hazards and enemies.
-- Keep your health above zero.
-- Complete the level before the timer runs out in levels where the timer is enabled.
-- Use available power-ups to improve your chances of survival.
-
-## Level Progression
-
-| Level | New Gameplay Feature | Combined Mechanics |
+| Scene | Light | Mode |
 |---|---|---|
-| Level 1 | Basic coin collection | Collect 8 coins and reach the target score |
-| Level 2 | Spikes | Level 1 mechanics + damaging spikes |
-| Level 3 | Health pickups and chasing guards | Level 2 mechanics + 3 health pickups + 3 chasing guards |
-| Level 4 | Moving crusher | Level 3 mechanics + moving crusher |
-| Level 5 | Speed power-ups and patrolling enemies | Level 4 mechanics + 2 speed power-ups + 4 patrolling enemies |
+| Main Menu | Sun | Realtime |
+| Level 1 | Point Light | Baked |
+| Level 2 | Point Light | Mixed |
+| Level 3 | Point Light | Realtime |
+| Level 4 | Point Light | Baked |
+| Level 5 | Point Light | Realtime |
 
-### Level 1 – Basic Collection
+The lighting system uses the `LevelLighting` script. It selects the correct lighting configuration using the active scene's build index.
 
-The player collects 8 coins to complete the level. This level introduces the basic movement and coin collection mechanics.
+Ambient lighting is configured using Flat ambient mode. Fog uses Exponential Squared mode. The Sun intensity gradually increases during the scene introduction using SmoothStep interpolation.
 
-**Screenshot:** <img width="1908" height="868" alt="level01" src="https://github.com/user-attachments/assets/a9b9a08b-1c37-4a29-a2b8-0e8beb653c88" />
+## 3. Door Animation
 
+A door animation system was implemented using Unity Animator.
 
-### Level 2 – Spike Hazards
+### Animation Settings
 
-Spikes are introduced. Touching an active spike decreases the player's health and applies knockback.
+- Opening animation: `Door_Open`
+- Closing animation: `Door_Close`
+- Animation duration: 0.6 seconds
+- Door swing angle: 92 degrees
+- Closing delay: 1.5 seconds
+- Interaction range: 3 meters
+- Blend/exit time: 0.08 seconds
 
-**Screenshot:** <img width="1912" height="837" alt="level02" src="https://github.com/user-attachments/assets/640e7813-5024-4e4e-8d48-ac14c5d459d2" />
+### Animation Curve
 
+An easing curve with slight overshoot was used to make the door movement more natural.
 
-### Level 3 – Health and Chasing Guards
+- At 0.15 seconds: 68.7 degrees
+- At 0.38 seconds: 96.9 degrees
 
-Three health pickups and three chasing guards are added. Health pickups restore one health point when the player's health is below the maximum. Guards chase the player when they enter their detection range.
+### Animation Events
 
-**Screenshot:** <img width="1917" height="826" alt="level03" src="https://github.com/user-attachments/assets/09eeaf71-b6aa-4bcb-a24e-7f7411ffc30f" />
+Animation Events trigger the door sound effects.
 
+| Animation | Event Time | Function |
+|---|---:|---|
+| Door_Open | 0.02 seconds | `door-open` |
+| Door_Close | 0.58 seconds | `door-shut` |
 
-### Level 4 – Moving Crusher
+The Animator Controller handles animation states, while the script controls interaction and animation triggers.
 
-A moving crusher is added. It continuously moves up and down, creating another obstacle for the player.
+## 4. Pickup Animation
 
-**Screenshot:** <img width="1917" height="836" alt="level04" src="https://github.com/user-attachments/assets/581c658d-489a-44d4-bee2-f542e57de233" />
+Pickup objects use a `PickupSpin` script.
 
+### Animation Settings
 
-### Level 5 – Speed Boost and Patrol Enemies
+- Rotation speed: 90 degrees per second
+- Bob height: 0.12 meters
+- Bob speed: 1.5 bobs per second
+- Different phase values are used across the pickup row.
 
-Two speed power-ups and four patrolling enemies are added. Collecting a speed power-up increases player movement speed for 10 seconds. Enemies patrol between two waypoints.
+The phase values create variation in the bobbing movement of different pickups.
 
-A 2-minute timer is enabled in this level.
+### Object Pooling
 
-**Screenshot:** <img width="1872" height="845" alt="level05" src="https://github.com/user-attachments/assets/fc72b5c7-41bb-463a-90fb-51ba02049bd3" />
+Object pooling was implemented to reduce repeated object creation and destruction.
 
-## Gameplay Settings
+The `PickupPool` system:
 
-| Feature | Setting |
+- Prewarms 12 pickup objects.
+- Reuses inactive pickup objects.
+- Returns collected pickups to the pool instead of destroying them.
+- Instantiates additional objects only when the pool is empty.
+
+This reduces unnecessary runtime object creation and helps control garbage collection.
+
+## 5. Frame Performance Monitoring
+
+A `FrameStats` HUD was implemented to monitor game performance.
+
+The HUD displays:
+
+- Average frame time in milliseconds.
+- Worst frame time in milliseconds.
+- Batches count.
+- GC Allocated In Frame in bytes.
+
+A Development Build was used for performance testing.
+
+### Level 1 – After Optimization
+
+| Metric | Result |
 |---|---:|
-| Target score | 8 coins |
-| Maximum health | 3 |
-| Invulnerability time | 1 second |
-| Spike damage | 1 health |
-| Spike knockback | 6 |
-| Knockback ForceMode | Impulse |
-| Guard movement speed | 3 |
-| Guard chase range | 7 units |
-| Guard stop distance | 1.5 units |
-| Guard damage | 1 health |
-| Patrol speed | 2 units/second |
-| Patrol turning speed | 360 degrees/second |
-| Crusher movement height | 3 units |
-| Crusher movement speed | 1.5 |
-| Player movement force | 10 |
-| Speed multiplier | 3× |
-| Speed boost duration | 10 seconds |
-| Level 5 timer | 120 seconds |
+| Average Frame Time | 17.89 ms |
+| Worst Frame Time | 64.40 ms |
+| Batches | 73 |
+| GC Allocated In Frame | 144 B |
 
-*Note: The actual values can also be changed through Unity Inspector settings.*
+### Level 4 – After Optimization
 
-## Technical Questions
+| Metric | Result |
+|---|---:|
+| Average Frame Time | 22.92 ms |
+| Worst Frame Time | 168.06 ms |
+| Batches | 236 |
+| GC Allocated In Frame | 232 B |
 
-### 1. Why does a trigger need a Rigidbody on at least one of the two objects?
+### Before and After Comparison
 
-Unity requires at least one of the interacting objects to have a Rigidbody so that the physics system can detect trigger interactions and generate trigger events.
+The original pre-optimization build and its performance measurements were not available for a reliable comparison. Therefore, exact baseline values have not been invented.
 
-### 2. Which ForceMode is used for knockback and player movement? Why?
+The values above represent the observed results from the updated Development Build.
 
-- **ForceMode.Impulse:** Used for knockback because it applies an instant push to the player.
-- **ForceMode.Force:** Used for player movement because it continuously applies force while movement input is given.
+## 6. Assignment Questions
 
-### 3. What happens if the player collects a second power-up while one is already active?
+### Q1. Which lighting modes are used for the Sun and one additional lamp, and what are their costs?
 
-The existing boost coroutine is stopped and restarted. The speed remains at 3×, and the 10-second duration starts again. The multiplier does not become 9×.
+The Sun uses Realtime lighting. The additional Point Lights use different modes depending on the scene:
 
-### 4. Why can `==` fail as an arrival check, and when does it work?
+- Level 1: Baked
+- Level 2: Mixed
+- Level 3: Realtime
+- Level 4: Baked
+- Level 5: Realtime
 
-Using `==` with floating-point positions can fail because of small precision differences. A distance check such as `Vector3.Distance() < 0.05f` is more reliable. Exact equality works when both values match precisely.
+Realtime lighting calculates lighting during runtime and generally has a higher runtime performance cost.
+
+Baked lighting precomputes lighting information, reducing runtime lighting calculations, but requires storage for baked lighting data.
+
+Mixed lighting combines baked and realtime lighting, providing a balance between the two approaches.
+
+### Q2. What is the role of the Animator Controller parameter, and why is the door swing not implemented directly in a script?
+
+The Animator Controller parameter controls transitions between animation states.
+
+The door swing is handled through animation clips and the Animator Controller because this provides smoother and more controlled animation. The script handles interaction and triggers the animations.
+
+### Q3. What was allocating memory in Update, and how was it fixed?
+
+Repeated object creation and unnecessary runtime allocations can increase garbage collection.
+
+Object pooling was implemented to reuse pickup objects instead of repeatedly instantiating and destroying them.
+
+A StringBuilder was also used in the FrameStats HUD to reduce repeated string allocations while updating displayed values.
+
+### Q4. What was the worst frame before optimization, what caused it, and what changed afterward?
+
+The original pre-optimization measurement was not available, so an exact baseline value and cause cannot be confirmed.
+
+The updated Development Build was tested using the FrameStats HUD.
+
+The observed worst frame times were:
+
+- Level 1: 64.40 ms
+- Level 4: 168.06 ms
+
+### Q5. What polish was intentionally omitted?
+
+Additional visual effects and extra polish beyond the required assignment features were kept limited.
+
+The focus remained on completing the required lighting, animation, object pooling, and performance-monitoring features.
+
+## 7. Screenshots
+
+### Level 1 Gameplay
+<img width="1916" height="823" alt="image" src="https://github.com/user-attachments/assets/89b26112-72fd-4811-9352-480fc12bb000" />
 
 
-**Aman Fatima**  
-BS Computer Science  
-Information Technology University
+### Level 4 Gameplay
+
+<img width="1903" height="831" alt="image" src="https://github.com/user-attachments/assets/110f1327-7f07-43ea-b405-dcd16a05fef7" />
+
+
+### Frame Stats HUD
+<img width="1896" height="1072" alt="image" src="https://github.com/user-attachments/assets/0ce2eaf7-fd09-4286-b58a-f31bc7a7c4b0" />
+<img width="1911" height="1067" alt="image" src="https://github.com/user-attachments/assets/c277abe6-f23d-4967-9248-ad6955ba81c0" />
+
+
+
+## 8. Video Demonstration
+
+**Video Link:** [https://drive.google.com/file/d/1RlxiipY-rsUXRXFinQtglu-kiOeDQEhp/view?usp=sharing]
+
+The demonstration video shows the implemented lighting, door interaction, pickup animation, object pooling, and performance HUD.
+
+## 9. Audio Credits
+
+Sound effects and audio resources:
+
+- Pixabay: https://pixabay.com/sound-effects/
+
+## 10. Conclusion
+
+The project implements lighting improvements, door animations, pickup animations, and object pooling.
+
+A FrameStats HUD was added to monitor average frame time, worst frame time, batches, and GC allocations during gameplay.
+
+The updated Development Build was tested in Level 1 and Level 4, and the observed performance values were recorded for the assignment.
