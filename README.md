@@ -95,11 +95,7 @@ Pickup objects use a `PickupSpin` script.
 - Different phase values are used across the pickup row.
 
 
-**Project Name:** Collect, Dodge, Survive  
-**Assignment:** CS464 – Assignment 04  
-**Student:** Aman Fatima  
-**Roll Number:** BSCS25087
-=======
+
 The phase values create variation in the bobbing movement of different pickups.
 
 ### Object Pooling
